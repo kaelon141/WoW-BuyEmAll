@@ -158,8 +158,6 @@ function BuyEmAllFrameMixin:StackButton_Click(button)
 end
 
 function BuyEmAllFrameMixin:CancelButton_Click()
-    ns.MaxPurchaseObserver:StopObserve();
-    self.PriceDisplay:Reset()
     self:Hide();
 end
 
@@ -223,5 +221,7 @@ end
 
 function BuyEmAllFrameMixin:OnHide()
     self.typing = false
+    ns.MaxPurchaseObserver:StopObserve();
+    self.PriceDisplay:Reset()
     StaticPopup_Hide("BUYEMALL_CONFIRM_PURCHASE")
 end

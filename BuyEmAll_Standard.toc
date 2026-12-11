@@ -1,4 +1,4 @@
-## Interface: 120107
+## Interface: 120107, 120200
 ## Title: BuyEmAll
 ## Notes: Purchase multiple stacks from a vendor in one go.
 ## Version: 5.0.0
