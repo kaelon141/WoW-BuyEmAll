@@ -1,0 +1,11 @@
+<Ui>
+    <Script file="maxPurchaseObserver.lua"/>
+
+    <Include file="localisation/index.xml"/>
+    <Include file="UI/BuyEmAllPriceDisplay.xml"/>
+    <Include file="UI/BuyEmAllFrame.xml"/>
+    <Include file="UI/BuyEmAllSettings.lua"/>
+
+    <Script file="main.lua"/>
+    <Script file="dev.lua"/>
+</Ui>

@@ -1,25 +1,11 @@
 <Ui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\UI.xsd" xmlns="http://www.blizzard.com/wow/ui/">
-	<Button name="BuyEmAllButtonTemplate" virtual="true" inherits="UIPanelButtonTemplate">
+	<Script file="BuyEmAllFrameMixin.lua"/>
+	<Button name="BuyEmAllFrameButtonTemplate" virtual="true" inherits="UIPanelButtonTemplate">
 		<Size>
 			<AbsDimension x="64" y="24" />
 		</Size>
-		<Scripts>
-			<OnClick>
-				BuyEmAll:OnClick(self,button)
-			</OnClick>
-		</Scripts>
 	</Button>
-	<Button name="BuyEmAllTooltipButtonTemplate" virtual="true" inherits="BuyEmAllButtonTemplate">
-		<Scripts>
-			<OnEnter>
-				BuyEmAll:OnEnter(self)
-			</OnEnter>
-			<OnLeave>
-				BuyEmAll:OnLeave()
-			</OnLeave>
-		</Scripts>
-	</Button>
-	<Frame name="BuyEmAllFrame" hidden="true" parent="UIParent" toplevel="true" frameStrata="HIGH" enableMouse="true" enableKeyboard="true">
+	<Frame name="BuyEmAllFrame" mixin="BuyEmAllFrameMixin" hidden="true" parent="UIParent" toplevel="true" frameStrata="HIGH" enableMouse="true" enableKeyboard="true">
 		<Size>
 			<AbsDimension x="230" y="134" />
 		</Size>
@@ -69,7 +55,7 @@
 					</Anchors>
 					<TexCoords left="0.10546875" right="0.578125" top="0.109375" bottom="0.3671875" />
 				</Texture>
-				<FontString name="BuyEmAllText" inherits="GameFontHighlight" justifyH="RIGHT">
+				<FontString parentKey="AmountToPurchaseText" inherits="GameFontHighlight" justifyH="RIGHT">
 					<Anchors>
 						<Anchor point="RIGHT" relativeTo="$parentMoneyTex">
 							<Offset>
@@ -81,7 +67,7 @@
 			</Layer>
 		</Layers>
 		<Frames>
-			<Button name="BuyEmAllLeftButton">
+			<Button parentKey="LeftButton">
 				<Size>
 					<AbsDimension x="16" y="16" />
 				</Size>
@@ -92,16 +78,11 @@
 						</Offset>
 					</Anchor>
 				</Anchors>
-				<Scripts>
-					<OnClick>
-						BuyEmAll:Left_Click()
-					</OnClick>
-				</Scripts>
 				<NormalTexture file="Interface\MoneyFrame\Arrow-Left-Up" />
 				<PushedTexture file="Interface\MoneyFrame\Arrow-Left-Down" />
 				<DisabledTexture file="Interface\MoneyFrame\Arrow-Left-Disabled" />
 			</Button>
-			<Button name="BuyEmAllRightButton">
+			<Button parentKey="RightButton">
 				<Size>
 					<AbsDimension x="16" y="16" />
 				</Size>
@@ -112,16 +93,11 @@
 						</Offset>
 					</Anchor>
 				</Anchors>
-				<Scripts>
-					<OnClick>
-						BuyEmAll:Right_Click()
-					</OnClick>
-				</Scripts>
 				<NormalTexture file="Interface\MoneyFrame\Arrow-Right-Up" />
 				<PushedTexture file="Interface\MoneyFrame\Arrow-Right-Down" />
 				<DisabledTexture file="Interface\MoneyFrame\Arrow-Right-Disabled" />
 			</Button>
-			<Button name="BuyEmAllOkayButton" inherits="BuyEmAllButtonTemplate" text="OKAY">
+			<Button name="$parentOkayButton" parentKey="OkayButton" inherits="BuyEmAllFrameButtonTemplate" text="OKAY">
 				<Size>
 					<AbsDimension x="78" y="24" />
 				</Size>
@@ -133,7 +109,7 @@
 					</Anchor>
 				</Anchors>
 			</Button>
-			<Button name="BuyEmAllCancelButton" inherits="BuyEmAllButtonTemplate" text="CANCEL">
+			<Button name="$parentCancelButton" parentKey="CancelButton" inherits="BuyEmAllFrameButtonTemplate" text="CANCEL">
 				<Size>
 					<AbsDimension x="78" y="24" />
 				</Size>
@@ -145,12 +121,12 @@
 					</Anchor>
 				</Anchors>
 			</Button>
-			<Button name="BuyEmAllStackButton" inherits="BuyEmAllTooltipButtonTemplate" text="BUYEMALL_STACK">
+			<Button parentKey="StackButton" inherits="BuyEmAllFrameButtonTemplate" text="BUYEMALL_STACK">
 				<Size>
 					<AbsDimension x="78" y="24" />
 				</Size>
 				<Anchors>
-					<Anchor point="BOTTOM" relativeTo="BuyEmAllOkayButton" relativePoint="TOP">
+					<Anchor point="BOTTOM" relativeTo="$parentOkayButton" relativePoint="TOP">
 						<Offset>
 							<AbsDimension x="0" y="2" />
 						</Offset>
@@ -162,108 +138,32 @@
 					</OnLoad>
 				</Scripts>
 			</Button>
-			<Button name="BuyEmAllMaxButton" inherits="BuyEmAllTooltipButtonTemplate" text="BUYEMALL_MAX">
+			<Button parentKey="MaxButton" inherits="BuyEmAllFrameButtonTemplate" text="BUYEMALL_MAX">
 				<Size>
 					<AbsDimension x="78" y="24" />
 				</Size>
 				<Anchors>
-					<Anchor point="BOTTOM" relativeTo="BuyEmAllCancelButton" relativePoint="TOP">
+					<Anchor point="BOTTOM" relativeTo="$parentCancelButton" relativePoint="TOP">
 						<Offset>
 							<AbsDimension x="0" y="2" />
 						</Offset>
 					</Anchor>
 				</Anchors>
 			</Button>
-			<Frame name="BuyEmAllCurrencyFrame">
-				<Size>
-					<AbsDimension x="204" y="24" />
-				</Size>
-				<Anchors>
-					<Anchor point="TOP">
-						<Offset x="2" y="-45" />
-					</Anchor>
-				</Anchors>
-				
-				<Layers>
-					<Layer>
-						<Texture name="BuyEmAllCurrency1" file="nil">
-							<Size>
-								<AbsDimension x="16" y="16" />
-							</Size>
-							<Anchors>
-								<Anchor point="LEFT">
-									<Offset x="48" y="0" />
-								</Anchor>
-							</Anchors>
-						</Texture>
-						<Texture name="BuyEmAllCurrency2" file="nil">
-							<Size>
-								<AbsDimension x="16" y="16" />
-							</Size>
-							<Anchors>
-								<Anchor point="LEFT">
-									<Offset x="116" y="0" />
-								</Anchor>
-							</Anchors>
-						</Texture>
-						<Texture name="BuyEmAllCurrency3" file="nil">
-							<Size>
-								<AbsDimension x="16" y="16" />
-							</Size>
-							<Anchors>
-								<Anchor point="LEFT">
-									<Offset x="184" y="0" />
-								</Anchor>
-							</Anchors>
-						</Texture>
-					</Layer>
-					<Layer level="OVERLAY">
-						<FontString name="BuyEmAllCurrencyAmt1" inherits="GameFontNormal" text="">
-							<Size>
-								<AbsDimension x="52" y="20" />
-							</Size>
-							<Anchors>
-								<Anchor point="LEFT">
-									<Offset x="-2" y="0" />
-								</Anchor>
-							</Anchors>
-						</FontString>
-						<FontString name="BuyEmAllCurrencyAmt2" inherits="GameFontNormal" text="">
-							<Size>
-								<AbsDimension x="52" y="20" />
-							</Size>
-							<Anchors>
-								<Anchor point="LEFT">
-									<Offset x="66" y="0" />
-								</Anchor>
-							</Anchors>
-						</FontString>
-						<FontString name="BuyEmAllCurrencyAmt3" inherits="GameFontNormal" text="">
-							<Size>
-								<AbsDimension x="52" y="20" />
-							</Size>
-							<Anchors>
-								<Anchor point="LEFT">
-									<Offset x="134" y="0" />
-								</Anchor>
-							</Anchors>
-						</FontString>
-					</Layer>
-				</Layers>
-			</Frame>
+			<Frame parentKey="PriceDisplay" inherits="BuyEmAllPriceDisplayTemplate"/>
 		</Frames>
 		<Scripts>
 			<OnLoad>
-				BuyEmAll:OnLoad()
+				BuyEmAllFrameMixin.OnLoad(self)
 			</OnLoad>
 			<OnHide>
-				BuyEmAll:OnHide()
+				BuyEmAllFrameMixin.OnHide(self)
 			</OnHide>
 			<OnChar>
-				BuyEmAll:OnChar(text)
+				BuyEmAllFrameMixin.OnChar(self, text)
 			</OnChar>
 			<OnKeyDown>
-				BuyEmAll:OnKeyDown(key)
+				BuyEmAllFrameMixin.OnKeyDown(self, key)
 			</OnKeyDown>
 		</Scripts>
 	</Frame>

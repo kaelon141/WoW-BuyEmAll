@@ -1,0 +1,10 @@
+<Ui>
+    <Script file="init.lua"/>
+
+    <Script file="Adapters/Merchant/MerchantAdapter.lua"/>
+    <Script file="Adapters/Merchant/MerchantAdapter_Classic.lua"/>
+    <Script file="Adapters/Inventory/InventoryAdapter.lua"/>
+    <Script file="Adapters/Inventory/InventoryAdapter_Classic.lua"/>
+    
+    <Include file="loadorder_shared.xml"/>
+</Ui>

@@ -1,0 +1,80 @@
+<Ui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\UI.xsd" xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="BuyEmAllPriceDisplayMixin.lua"/>
+	<Frame name="BuyEmAllPriceDisplayTemplate" mixin="BuyEmAllPriceDisplayMixin" virtual="true">
+		<Size>
+			<AbsDimension x="204" y="24" />
+		</Size>
+		<Anchors>
+			<Anchor point="TOP">
+				<Offset x="2" y="-45" />
+			</Anchor>
+		</Anchors>
+		
+		<Layers>
+			<Layer>
+				<Texture parentKey="Texture1" file="nil">
+					<Size>
+						<AbsDimension x="16" y="16" />
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset x="48" y="0" />
+						</Anchor>
+					</Anchors>
+				</Texture>
+				<Texture parentKey="Texture2" file="nil">
+					<Size>
+						<AbsDimension x="16" y="16" />
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset x="116" y="0" />
+						</Anchor>
+					</Anchors>
+				</Texture>
+				<Texture parentKey="Texture3" file="nil">
+					<Size>
+						<AbsDimension x="16" y="16" />
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset x="184" y="0" />
+						</Anchor>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<FontString parentKey="Amount1" inherits="GameFontNormal" text="">
+					<Size>
+						<AbsDimension x="52" y="20" />
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset x="-2" y="0" />
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString parentKey="Amount2" inherits="GameFontNormal" text="">
+					<Size>
+						<AbsDimension x="52" y="20" />
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset x="66" y="0" />
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString parentKey="Amount3" inherits="GameFontNormal" text="">
+					<Size>
+						<AbsDimension x="52" y="20" />
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT">
+							<Offset x="134" y="0" />
+						</Anchor>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+	</Frame>
+</Ui>
