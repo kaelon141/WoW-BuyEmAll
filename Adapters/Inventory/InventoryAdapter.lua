@@ -28,6 +28,7 @@ function InventoryAdapter:GetFreeBagSpaceForItem(itemIDOrLink)
     ---@type number
     local itemId = ns.iif(type(itemIDOrLink) == "number", itemIDOrLink, tonumber(string.match(itemIDOrLink, "|Hitem:(%d+):")))
 
+    local uniqueLimit = self:ItemIsUnique(itemId)
     if(self:ItemIsUnique(itemId)) then return 1 end
 
     local canFit = 0;
@@ -39,6 +40,7 @@ function InventoryAdapter:GetFreeBagSpaceForItem(itemIDOrLink)
         local freeSpace, bagType = C_Container.GetContainerNumFreeSlots(currentBag);
         if(bagType == 0 or (hasBagEquippedInSlot(currentBag) and (bagType == itemFamily or bit.band(itemFamily, bagType) == bagType))) then
             canFit = canFit + (freeSpace * maxStackSize)
+            if(uniqueLimit and canFit >= uniqueLimit) then return uniqueLimit end
 
             local totalNumBagSlots = C_Container.GetContainerNumSlots(currentBag);
             for currentSlot = 1, totalNumBagSlots do
@@ -46,6 +48,7 @@ function InventoryAdapter:GetFreeBagSpaceForItem(itemIDOrLink)
                 if (itemInfo ~= nil and itemInfo.itemID == itemId) then
                     local itemCount = itemInfo.stackCount or 0;
                     canFit = canFit + (maxStackSize - itemCount);
+                    if(uniqueLimit and canFit >= uniqueLimit) then return uniqueLimit end
                 end
             end
         end
@@ -91,6 +94,7 @@ function InventoryAdapter:GetAmountOfItemInBagsScanOnce(ItemIDOrLinks)
     return counts;
 end
 
+---@return number|false the unique limit for the item, or false
 function InventoryAdapter:ItemIsUnique(itemId)
     assert(false, unimplemented(self, "GetItemInfo"))
     return -99;

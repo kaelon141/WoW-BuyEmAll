@@ -1,7 +1,7 @@
 ## Interface: 20506
 ## Title: BuyEmAll
 ## Notes: Purchase multiple stacks from a vendor in one go.
-## Version: 5.0.1
+## Version: 5.0.3
 ## SavedVariablesPerCharacter: BEAConfirmToggle, BuyEmAllSettings
 ## IconTexture: Interface\Icons\Inv_misc_coinbag_special
 

@@ -14,10 +14,18 @@ local I = ns.Interfaces.InventoryAdapter:Create("Mainline")
 
 function I:ItemIsUnique(itemId)
     local tooltip = C_TooltipInfo.GetItemByID(itemId);
+
+    local pattern = ITEM_UNIQUE_MULTIPLE
+        :gsub("(%W)", "%%%1")
+        :gsub("%%%%d", "(%%d+)")
+
     for _, line in ipairs(tooltip.lines) do
         if(line.leftText == ITEM_UNIQUE) then
-            return true;
+            return 1;
         end
+
+        local limit = line.leftText:match("^" .. pattern .. "$")
+        if limit then return assert(tonumber(limit)) end
     end
    
     return false;

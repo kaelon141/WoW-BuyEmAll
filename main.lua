@@ -266,18 +266,29 @@ function ns.DoPurchase(merchantItemInfo, amountToPurchase)
 end
 
 
----For midnight only: hook MerchantItemButton_OnModifiedClick event specifically to check if the player is trying to buy multiples of a housing decor item
----This is needed because by default Blizzard refuses to open the stack split frame for housing decor items.
-if (WOW_PROJECT_ID == WOW_PROJECT_MAINLINE) then
-    hooksecurefunc(_G, "MerchantItemButton_OnModifiedClick", function(button)
-        if(MerchantFrame.selectedTab ~= 1 or not IsModifiedClick("SPLITSTACK")) then return end
-        if(IsModifiedClick("CHATLINK") and ChatEdit_GetActiveWindow() ~= nil) then return end ---user is linking item in chat
+--hook Merchant item buttons when item is clicked that the blizzard UI does not want to open the StackSplitFrame for
+hooksecurefunc(_G, "MerchantItemButton_OnModifiedClick", function(button)
+    if(BuyEmAllFrame:IsShown()) then return end
+    if(MerchantFrame.selectedTab ~= 1 or not IsModifiedClick("SPLITSTACK")) then return end
+    if(IsModifiedClick("CHATLINK") and ChatEdit_GetActiveWindow() ~= nil) then return end ---user is linking item in chat
 
-        local itemIndex = button:GetID();
-        local itemLink = GetMerchantItemLink(itemIndex)
+    local itemIndex = button:GetID();
+    local itemLink = GetMerchantItemLink(itemIndex)
+
+    if (itemLink == nil) then return end
+
+    ---for midnight only: check if the item is housing decor
+    if(WOW_PROJECT_ID == WOW_PROJECT_MAINLINE) then
         local housingDecorInfo = C_HousingCatalog.GetCatalogEntryInfoByItem(itemLink, false);
         if(housingDecorInfo ~= nil) then
             BuyEmAll:OpenStackSplitFrame(button, itemIndex)
+            return;
         end
-    end)
-end
+    end
+
+    local itemId = assert(tonumber(string.match(itemLink, "|Hitem:(%d+):")))
+    local uniqueLimit = ns.Adapters.InventoryAdapter:ItemIsUnique(itemId)
+    if(not uniqueLimit or uniqueLimit > 1) then
+        BuyEmAll:OpenStackSplitFrame(button, itemIndex)
+    end
+end)

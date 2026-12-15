@@ -24,10 +24,23 @@ function I:ItemIsUnique(itemId)
     scanner:ClearLines()
     scanner:SetHyperlink("item:" .. itemId)
 
+     local pattern = ITEM_UNIQUE_MULTIPLE
+        :gsub("(%W)", "%%%1")
+        :gsub("%%%%d", "(%%d+)")
+
     for i = 1, scanner:NumLines() do
         local line = _G["BuyEmAllTooltipScannerTextLeft" .. i]
-        if (line and line:GetText() == ITEM_UNIQUE) then
-            return true
+        local text = line and line:GetText()
+
+        if text then
+            if (text == ITEM_UNIQUE) then
+                return 1
+            end
+
+            local limit = text:match("^" .. pattern .. "$")
+            if limit then
+                return assert(tonumber(limit))
+            end
         end
     end
 
