@@ -172,7 +172,7 @@ function ns.calculateCanAfford(merchantItemInfo)
             local max = floor(playerQuantity / costItem.amountRequired)
             if(canAfford < 0 or max < canAfford) then canAfford = max end
         else
-            local amountInInventory = ns.adapters.InventoryAdapter:GetAmountOfItemInBags(costItem.itemLink)
+            local amountInInventory = ns.Adapters.InventoryAdapter:GetAmountOfItemInBags(costItem.itemLink)
             local max = floor(amountInInventory / costItem.amountRequired)
             if(canAfford < 0 or max < canAfford) then canAfford = max end
         end
@@ -265,3 +265,19 @@ function ns.DoPurchase(merchantItemInfo, amountToPurchase)
     StaticPopup_Show("BUYEMALL_CONFIRM_PURCHASE", amountToPurchase, productName)
 end
 
+
+---For midnight only: hook MerchantItemButton_OnModifiedClick event specifically to check if the player is trying to buy multiples of a housing decor item
+---This is needed because by default Blizzard refuses to open the stack split frame for housing decor items.
+if (WOW_PROJECT_ID == WOW_PROJECT_MAINLINE) then
+    hooksecurefunc(_G, "MerchantItemButton_OnModifiedClick", function(button)
+        if(MerchantFrame.selectedTab ~= 1 or not IsModifiedClick("SPLITSTACK")) then return end
+        if(IsModifiedClick("CHATLINK") and ChatEdit_GetActiveWindow() ~= nil) then return end ---user is linking item in chat
+
+        local itemIndex = button:GetID();
+        local itemLink = GetMerchantItemLink(itemIndex)
+        local housingDecorInfo = C_HousingCatalog.GetCatalogEntryInfoByItem(itemLink, false);
+        if(housingDecorInfo ~= nil) then
+            BuyEmAll:OpenStackSplitFrame(button, itemIndex)
+        end
+    end)
+end
